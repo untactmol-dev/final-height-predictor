@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>결과 | 최종예상키 계산기</title>
+  <link rel="icon" href="/assets/favicon.ico" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/result.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>최종예상키 계산기</h1>
+    <p class="subtitle">부모 키 기준 간단 예측 (교육·참고용)</p>
+  </header>
+
+  <main class="container">
+    <!-- 결과 카드 -->
+    <section class="card result-card">
+      <h2>예상 성인 키</h2>
+      <div class="result-main-display">
+        <div class="result-value">
+          <span id="finalHeightText">—</span> <span class="unit">cm</span>
+        </div>
+        <div class="result-range">
+          예상 범위: <span id="rangeText">—</span> cm
+        </div>
+      </div>
+
+      <div class="gauge">
+        <div class="gauge-track">
+          <div class="gauge-fill" id="gaugeFill" style="width:0%"></div>
+        </div>
+        <div class="gauge-scale">
+          <span>140</span><span>160</span><span>180</span><span>200</span>
+        </div>
+      </div>
+
+      <div class="result-note" id="adjustNote"></div>
+    </section>
+
+    <!-- 현재 키 설명 -->
+    <section class="card info-card">
+      <h3>📏 현재 키에 대한 분석</h3>
+      <p id="currentHeightAnalysis">—</p>
+    </section>
+
+    <!-- 성장 코멘트 -->
+    <section class="card info-card">
+      <h3>🌱 키가 더 크려면?</h3>
+      <div id="growthTips">
+        <ul>
+          <li>로딩 중...</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 음식 추천 -->
+    <section class="card info-card">
+      <h3>🍎 성장에 도움이 되는 음식</h3>
+      <div id="foodRecommendations" class="food-grid">
+        <div class="food-item">
+          <div class="food-icon">🥛</div>
+          <div class="food-name">우유</div>
+          <div class="food-desc">칼슘과 단백질이 풍부</div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🥚</div>
+          <div class="food-name">계란</div>
+          <div class="food-desc">성장에 필수적인 단백질</div>
+        </div>
+        <div class="food-item">
+          <div class="food-icon">🥬</div>
+          <div class="food-name">시금치</div>
+          <div class="food-desc">철분과 비타민이 풍부</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 면책 문구 -->
+    <section class="card callout-card">
+      <p>
+        이 계산기는 의료 진단이 아닌 <b>교육·참고용</b>입니다. 개인별 성장 속도, 영양·수면·운동, 사춘기 시기 등에 따라 실제 최종키는 크게 달라질 수 있습니다. 정확한 성장 평가는 전문의 상담을 권장합니다.
+      </p>
+    </section>
+
+    <!-- 버튼 -->
+    <div class="result-actions">
+      <a href="/" class="btn primary">다시 계산하기</a>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <small>© 2025 최종예상키 계산기 · 모든 계산은 기기 내에서만 처리됩니다.</small>
+  </footer>
+
+  <script src="/js/result.js"></script>
+</body>
+</html>

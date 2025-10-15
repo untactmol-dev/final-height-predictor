@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>최종예상키 계산기 | 부모 키 기준 간단 예측</title>
+  <meta name="description" content="부모 키와 아이의 현재 키/나이로 성인 예상 키를 간단히 계산하세요. 의료용 진단이 아닌 교육·참고용 도구입니다." />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="최종예상키 계산기" />
+  <meta property="og:description" content="부모 키 + 현재 키/나이로 성인 예상 키를 추정합니다. (교육용)" />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <meta property="og:url" content="/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/assets/favicon.ico" />
+  <!-- Pretendard (CDN) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>최종예상키 계산기</h1>
+    <p class="subtitle">부모 키 기준 간단 예측 (교육·참고용)</p>
+  </header>
+
+  <main class="container">
+    <!-- 히어로 섹션: 계산기 -->
+    <section class="card">
+      <h2>아이의 예상 키를 계산해보세요</h2>
+      <form id="calcForm" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="sex">성별</label>
+            <select id="sex" required>
+              <option value="" selected disabled>선택</option>
+              <option value="M">남자</option>
+              <option value="F">여자</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="age">만 나이</label>
+            <input id="age" type="number" inputmode="numeric" min="2" max="20" placeholder="예: 12" required />
+          </div>
+
+          <div class="field">
+            <label for="childHeight">현재 키 (cm)</label>
+            <input id="childHeight" type="number" inputmode="decimal" min="80" max="230" placeholder="예: 150" required />
+          </div>
+
+          <div class="field">
+            <label for="fatherHeight">아버지 키 (cm)</label>
+            <input id="fatherHeight" type="number" inputmode="decimal" min="120" max="230" placeholder="예: 175" required />
+          </div>
+
+          <div class="field">
+            <label for="motherHeight">어머니 키 (cm)</label>
+            <input id="motherHeight" type="number" inputmode="decimal" min="120" max="230" placeholder="예: 162" required />
+          </div>
+
+          <div class="field">
+            <label for="childWeight">현재 체중 (kg) <span class="muted">(선택)</span></label>
+            <input id="childWeight" type="number" inputmode="decimal" min="10" max="200" placeholder="예: 45" />
+          </div>
+        </div>
+
+        <div class="options">
+          <label class="checkbox">
+            <input type="checkbox" id="useLightAdjust" checked />
+            <span>또래 평균 대비 경량 보정(±2cm 이내) 적용</span>
+          </label>
+        </div>
+
+        <div id="formError" class="error" role="alert" aria-live="polite"></div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">계산하기</button>
+          <button type="button" id="btnReset" class="btn">리셋</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 장점 3가지 -->
+    <section class="features">
+      <h2>왜 우리 계산기를 사용해야 할까요?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>과학적 분석</h3>
+          <p>중간부모키(MPH) 방식과 또래 평균 데이터를 기반으로 정확한 예측을 제공합니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>개인정보 보호</h3>
+          <p>모든 계산은 기기 내에서만 처리되며, 서버로 데이터가 전송되지 않습니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>즉시 결과</h3>
+          <p>1분 안에 입력하고 바로 결과를 확인할 수 있습니다. 간편하고 빠릅니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 후기 6개 - 3D 카드 자동 스크롤 -->
+    <section class="reviews">
+      <h2>사용자 후기</h2>
+      <div class="reviews-carousel">
+        <div class="reviews-carousel__track" id="reviewsTrack">
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"아이의 성장에 대해 막연했는데, 구체적인 예상 범위를 알게 되어 좋았어요. 추천 음식도 도움이 됐습니다!"</p>
+              <p class="review-author">— 김민지 (8세 자녀)</p>
+            </div>
+          </div>
+
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"간단하고 빠르게 결과를 볼 수 있어서 좋았어요. 개인정보 걱정 없이 안심하고 사용할 수 있었습니다."</p>
+              <p class="review-author">— 박준호 (12세 자녀)</p>
+            </div>
+          </div>
+
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"병원 가기 전에 참고용으로 사용했는데, 실제 결과와 비슷했어요. 코멘트도 나이별로 다르게 나와서 신뢰감이 생겼습니다."</p>
+              <p class="review-author">— 이수진 (6세 자녀)</p>
+            </div>
+          </div>
+
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"성장 코멘트가 나이별로 다르게 나와서 정말 유용했어요. 우리 아이에게 딱 맞는 조언을 받은 느낌입니다."</p>
+              <p class="review-author">— 정현우 (14세 자녀)</p>
+            </div>
+          </div>
+
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"무료인데 이렇게 상세한 분석과 조언을 받을 수 있다니! 로딩 애니메이션도 귀엽고 재미있었어요."</p>
+              <p class="review-author">— 최서연 (5세 자녀)</p>
+            </div>
+          </div>
+
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"음식 추천까지 해주니까 정말 실용적이에요. 바로 장보러 가서 아이 영양식 챙겨줬습니다. 감사해요!"</p>
+              <p class="review-author">— 강태민 (10세 자녀)</p>
+            </div>
+          </div>
+
+          <!-- 복제본 (무한 스크롤 효과) -->
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"아이의 성장에 대해 막연했는데, 구체적인 예상 범위를 알게 되어 좋았어요. 추천 음식도 도움이 됐습니다!"</p>
+              <p class="review-author">— 김민지 (8세 자녀)</p>
+            </div>
+          </div>
+
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"간단하고 빠르게 결과를 볼 수 있어서 좋았어요. 개인정보 걱정 없이 안심하고 사용할 수 있었습니다."</p>
+              <p class="review-author">— 박준호 (12세 자녀)</p>
+            </div>
+          </div>
+
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"병원 가기 전에 참고용으로 사용했는데, 실제 결과와 비슷했어요. 코멘트도 나이별로 다르게 나와서 신뢰감이 생겼습니다."</p>
+              <p class="review-author">— 이수진 (6세 자녀)</p>
+            </div>
+          </div>
+
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"성장 코멘트가 나이별로 다르게 나와서 정말 유용했어요. 우리 아이에게 딱 맞는 조언을 받은 느낌입니다."</p>
+              <p class="review-author">— 정현우 (14세 자녀)</p>
+            </div>
+          </div>
+
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"무료인데 이렇게 상세한 분석과 조언을 받을 수 있다니! 로딩 애니메이션도 귀엽고 재미있었어요."</p>
+              <p class="review-author">— 최서연 (5세 자녀)</p>
+            </div>
+          </div>
+
+          <div class="review-card-3d">
+            <div class="review-card-3d__overlay"></div>
+            <div class="review-card-3d__content">
+              <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <p class="review-text">"음식 추천까지 해주니까 정말 실용적이에요. 바로 장보러 가서 아이 영양식 챙겨줬습니다. 감사해요!"</p>
+              <p class="review-author">— 강태민 (10세 자녀)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ 3개 -->
+    <section class="faq">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3 class="faq-question">Q. 이 계산기는 얼마나 정확한가요?</h3>
+          <p class="faq-answer">A. 중간부모키(MPH) 방식은 통계적으로 검증된 방법이지만, 개인차가 크므로 참고용으로만 사용하세요. 정확한 성장 평가는 전문의 상담을 권장합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">Q. 입력한 정보는 어디에 저장되나요?</h3>
+          <p class="faq-answer">A. 모든 데이터는 사용자의 브라우저(localStorage)에만 저장되며, 서버로 전송되지 않습니다. 완전히 안전합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question">Q. 몇 살부터 사용할 수 있나요?</h3>
+          <p class="faq-answer">A. 만 2세부터 20세까지의 아이를 대상으로 합니다. 이 범위를 벗어나면 정확도가 떨어질 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© 2025 최종예상키 계산기 · 모든 계산은 기기 내에서만 처리됩니다.</small>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/reviews.js"></script>
+</body>
+</html>
